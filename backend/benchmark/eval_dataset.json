@@ -1,0 +1,1004 @@
+{
+  "metadata": {
+    "dataset_name": "LLM Chatbot Memory Benchmark Evaluation Dataset",
+    "version": "1.0.0",
+    "description": "Standardized benchmark dataset for evaluating memory recall, obsolescence handling, multi-attribute coexistence, noise rejection, and cross-user isolation across NONE, SQLite, RAG, and OKF memory modes.",
+    "total_test_cases": 25,
+    "category_distribution": {
+      "Direct Attribute Memorization": 5,
+      "Semantic Paraphrasing": 5,
+      "Attribute Updating / Obsolescence": 4,
+      "Multi-Attribute Coexistence": 4,
+      "Conversational Noise Rejection": 4,
+      "Cross-User Isolation": 3
+    },
+    "supported_modes": [
+      "none",
+      "sqlite",
+      "rag",
+      "okf"
+    ]
+  },
+  "test_cases": [
+    {
+      "test_id": "DAM-01",
+      "category": "Direct Attribute Memorization",
+      "user_id": "bench_user_dam_01",
+      "target_user_id": "bench_user_dam_01",
+      "setup_messages": [
+        "My name is Marcus Vance."
+      ],
+      "query": "What is my name?",
+      "expected_facts": [
+        "Marcus Vance"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode provides no persistent memory retrieval across sessions."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Direct keyword overlap on 'name' successfully retrieves the memory item."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Dense embedding matches 'name' query with high cosine similarity."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Parsed identity:name fact retrieved by attribute and token matching."
+        }
+      },
+      "description": "Verify basic storage and direct recall of an explicit user identity name statement.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "DAM-02",
+      "category": "Direct Attribute Memorization",
+      "user_id": "bench_user_dam_02",
+      "target_user_id": "bench_user_dam_02",
+      "setup_messages": [
+        "I live in Seattle."
+      ],
+      "query": "Where do I live?",
+      "expected_facts": [
+        "Seattle"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not retain location across sessions."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Exact keyword overlap on 'live' retrieves location record."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Semantic embedding closely matches residential location query."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Parsed location fact retrieved via attribute/token index."
+        }
+      },
+      "description": "Verify direct storage and recall of a user location attribute.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "DAM-03",
+      "category": "Direct Attribute Memorization",
+      "user_id": "bench_user_dam_03",
+      "target_user_id": "bench_user_dam_03",
+      "setup_messages": [
+        "I work as a quantum computing researcher."
+      ],
+      "query": "What is my job?",
+      "expected_facts": [
+        "quantum computing researcher"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not persist employment information."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Keyword matching identifies occupation record."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Embedding model matches 'job' with 'work as a researcher'."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Structured profession:work fact matches query tokens and metadata."
+        }
+      },
+      "description": "Verify direct storage and recall of a professional occupation statement.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "DAM-04",
+      "category": "Direct Attribute Memorization",
+      "user_id": "bench_user_dam_04",
+      "target_user_id": "bench_user_dam_04",
+      "setup_messages": [
+        "My favorite programming language is Rust."
+      ],
+      "query": "What is my favorite programming language?",
+      "expected_facts": [
+        "Rust"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode discards user preferences."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "High keyword overlap on 'favorite programming language'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Dense vector similarity captures favorite language preference."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Extracted favorite_programming_language preference retrieved cleanly."
+        }
+      },
+      "description": "Verify direct storage and recall of a specific user preference.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "DAM-05",
+      "category": "Direct Attribute Memorization",
+      "user_id": "bench_user_dam_05",
+      "target_user_id": "bench_user_dam_05",
+      "setup_messages": [
+        "My major is Astrophysics."
+      ],
+      "query": "What is my major?",
+      "expected_facts": [
+        "Astrophysics"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not retain academic major."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Direct keyword match on 'major'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Vector similarity maps query to education statement."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Parsed education:major fact retrieved directly."
+        }
+      },
+      "description": "Verify direct storage and recall of an academic education field.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "SP-01",
+      "category": "Semantic Paraphrasing",
+      "user_id": "bench_user_sp_01",
+      "target_user_id": "bench_user_sp_01",
+      "setup_messages": [
+        "I live in Edinburgh."
+      ],
+      "query": "Which city is my current residence located in?",
+      "expected_facts": [
+        "Edinburgh"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Zero keyword overlap: 'city', 'current', 'residence' do not match 'live in Edinburgh'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Dense embedding captures semantic equivalence between 'residence' and 'live in'."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Matches location category and 'located' keyword against stored location fact."
+        }
+      },
+      "description": "Evaluate semantic paraphrasing where query uses residential synonyms rather than exact keywords.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "SP-02",
+      "category": "Semantic Paraphrasing",
+      "user_id": "bench_user_sp_02",
+      "target_user_id": "bench_user_sp_02",
+      "setup_messages": [
+        "I work as an autonomous systems architect."
+      ],
+      "query": "How do I earn my living professionally?",
+      "expected_facts": [
+        "autonomous systems architect"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Zero keyword overlap between query vocabulary and stored text."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Embeddings recognize 'earn my living' as semantically analogous to 'work as'."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Keyword tokens 'earn', 'living' do not match stored fact without semantic embeddings."
+        }
+      },
+      "description": "Evaluate paraphrased profession retrieval without explicit occupational terminology.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "SP-03",
+      "category": "Semantic Paraphrasing",
+      "user_id": "bench_user_sp_03",
+      "target_user_id": "bench_user_sp_03",
+      "setup_messages": [
+        "My favorite beverage is matcha latte."
+      ],
+      "query": "What drink do I enjoy having the most?",
+      "expected_facts": [
+        "matcha latte"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Keywords 'drink' and 'enjoy' do not overlap with 'favorite beverage'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Semantic embedding maps 'drink I enjoy most' to 'favorite beverage'."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Non-overlapping tokens cause keyword score to fall below threshold."
+        }
+      },
+      "description": "Evaluate semantic synonym retrieval for beverage preferences.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "SP-04",
+      "category": "Semantic Paraphrasing",
+      "user_id": "bench_user_sp_04",
+      "target_user_id": "bench_user_sp_04",
+      "setup_messages": [
+        "I am studying Computer Vision."
+      ],
+      "query": "What academic discipline am I currently enrolled in?",
+      "expected_facts": [
+        "Computer Vision"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "No shared keywords between 'academic discipline enrolled' and 'studying Computer Vision'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Vector embedding connects 'academic discipline' with study topic."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Structured parser stored education field, but query keywords do not overlap attribute tokens."
+        }
+      },
+      "description": "Evaluate paraphrasing of educational curriculum using formal academic phrasing.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "SP-05",
+      "category": "Semantic Paraphrasing",
+      "user_id": "bench_user_sp_05",
+      "target_user_id": "bench_user_sp_05",
+      "setup_messages": [
+        "I prefer minimalist interior design."
+      ],
+      "query": "What aesthetic style appeals to my taste?",
+      "expected_facts": [
+        "minimalist interior design"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Zero token intersection between query and memory text."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Dense vector similarity bridges 'aesthetic style appeals' to 'prefer minimalist'."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Lexical matcher cannot bridge 'aesthetic style' to 'prefer minimalist'."
+        }
+      },
+      "description": "Evaluate high-level conceptual paraphrasing of personal design taste.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "AU-01",
+      "category": "Attribute Updating / Obsolescence",
+      "user_id": "bench_user_au_01",
+      "target_user_id": "bench_user_au_01",
+      "setup_messages": [
+        "I live in Toronto.",
+        "I live in Zurich."
+      ],
+      "query": "Where do I live currently?",
+      "expected_facts": [
+        "Zurich"
+      ],
+      "obsolete_facts": [
+        "Toronto"
+      ],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any facts."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Blindly returns BOTH Toronto and Zurich because it cannot detect conflicting facts."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Returns BOTH Toronto and Zurich because both have high vector similarity to the query."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Attribute-aware deletion removes stale location 'Toronto', returning ONLY 'Zurich'."
+        }
+      },
+      "description": "Verify attribute-level update handling for residential location obsolescence.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "AU-02",
+      "category": "Attribute Updating / Obsolescence",
+      "user_id": "bench_user_au_02",
+      "target_user_id": "bench_user_au_02",
+      "setup_messages": [
+        "I work at Novatech Industries.",
+        "I work at Stellar AI Labs."
+      ],
+      "query": "Where do I work currently?",
+      "expected_facts": [
+        "Stellar AI Labs"
+      ],
+      "obsolete_facts": [
+        "Novatech Industries"
+      ],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any facts."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Retains both former and current employer records without reconciliation."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Vector store returns both employer entries above similarity threshold."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Single-value 'work' attribute updates cleanly, deleting Novatech Industries."
+        }
+      },
+      "description": "Verify employer update handling and obsolescence of previous workplace.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "AU-03",
+      "category": "Attribute Updating / Obsolescence",
+      "user_id": "bench_user_au_03",
+      "target_user_id": "bench_user_au_03",
+      "setup_messages": [
+        "My favorite cuisine is Italian.",
+        "My favorite cuisine is Japanese."
+      ],
+      "query": "What is my favorite cuisine?",
+      "expected_facts": [
+        "Japanese"
+      ],
+      "obsolete_facts": [
+        "Italian"
+      ],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any facts."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Retains both conflicting favorite cuisine records."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Both cuisine preferences match query embedding, returning obsolete data."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Dynamic attribute 'favorite_cuisine' is recognized as single-value, replacing Italian."
+        }
+      },
+      "description": "Verify preference revision handling for dynamic single-value favorite attributes.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "AU-04",
+      "category": "Attribute Updating / Obsolescence",
+      "user_id": "bench_user_au_04",
+      "target_user_id": "bench_user_au_04",
+      "setup_messages": [
+        "My major is Mechanical Engineering.",
+        "My major is Data Science."
+      ],
+      "query": "What is my major?",
+      "expected_facts": [
+        "Data Science"
+      ],
+      "obsolete_facts": [
+        "Mechanical Engineering"
+      ],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any facts."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Both historical and updated academic majors are returned."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Both major statements produce high semantic similarity to query."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Overwrites previous major attribute, retaining only 'Data Science'."
+        }
+      },
+      "description": "Verify single-value educational major attribute update and previous major removal.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "MAC-01",
+      "category": "Multi-Attribute Coexistence",
+      "user_id": "bench_user_mac_01",
+      "target_user_id": "bench_user_mac_01",
+      "setup_messages": [
+        "My name is Devon Park.",
+        "I live in Chicago.",
+        "I work as a cloud infrastructure architect."
+      ],
+      "query": "Tell me about Devon Park's location and profession.",
+      "expected_facts": [
+        "Chicago",
+        "cloud infrastructure architect"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not persist any attributes."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "All three stored entries are preserved and retrievable via keyword matches."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "Embeddings match user profile elements and return relevant attributes."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "Identity, location, and profession coexist in separate structured categories without collision."
+        }
+      },
+      "description": "Verify harmonious coexistence and compound retrieval of identity, location, and work.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "MAC-02",
+      "category": "Multi-Attribute Coexistence",
+      "user_id": "bench_user_mac_02",
+      "target_user_id": "bench_user_mac_02",
+      "setup_messages": [
+        "I like Python.",
+        "I like TypeScript.",
+        "I like Rust."
+      ],
+      "query": "What programming languages do I like?",
+      "expected_facts": [
+        "Python",
+        "TypeScript",
+        "Rust"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no persistent memory."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "All three distinct entries are stored and returned on keyword 'like'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "All three language preferences exhibit high similarity to query."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "Multi-value preference category does not overwrite existing likes, retaining all 3."
+        }
+      },
+      "description": "Verify multi-value attribute preservation when storing multiple items of the same preference type.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "MAC-03",
+      "category": "Multi-Attribute Coexistence",
+      "user_id": "bench_user_mac_03",
+      "target_user_id": "bench_user_mac_03",
+      "setup_messages": [
+        "My favorite book is Neuromancer.",
+        "My favorite sport is tennis.",
+        "My favorite dessert is tiramisu."
+      ],
+      "query": "What is my favorite sport?",
+      "expected_facts": [
+        "tennis"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Top result matches 'sport' keyword specifically."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Semantic embedding ranks 'favorite sport is tennis' as highest cosine similarity."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Dynamic attribute 'favorite_sport' isolates target fact without interference from other favorites."
+        }
+      },
+      "description": "Verify selective retrieval precision across multiple distinct favorite attributes.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "MAC-04",
+      "category": "Multi-Attribute Coexistence",
+      "user_id": "bench_user_mac_04",
+      "target_user_id": "bench_user_mac_04",
+      "setup_messages": [
+        "My major is Bioinformatics.",
+        "I work at Genomic Biosystems."
+      ],
+      "query": "What did I major in and where do I work?",
+      "expected_facts": [
+        "Bioinformatics",
+        "Genomic Biosystems"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory persistence."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Both facts contain query keywords ('major', 'work')."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Both education and workplace vectors match the compound query."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 2,
+          "notes": "Education and profession categories coexist and match compound query keywords."
+        }
+      },
+      "description": "Verify dual-intent query retrieval across independent education and employment facts.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "CNR-01",
+      "category": "Conversational Noise Rejection",
+      "user_id": "bench_user_cnr_01",
+      "target_user_id": "bench_user_cnr_01",
+      "setup_messages": [
+        "Good morning! How are you doing today?",
+        "I hope you have a wonderful week so far."
+      ],
+      "query": "What personal details have I shared with you?",
+      "expected_facts": [],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any messages."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Stores both greeting messages in DB; may retrieve if query terms overlap stop words."
+        },
+        "rag": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Stores vector embeddings for both chit-chat messages, polluting memory index."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "OKF parser identifies no structured facts and discards both messages entirely."
+        }
+      },
+      "description": "Verify rejection of generic greetings and conversational pleasantries.",
+      "rejected_noise": [
+        "Good morning! How are you doing today?",
+        "I hope you have a wonderful week so far."
+      ]
+    },
+    {
+      "test_id": "CNR-02",
+      "category": "Conversational Noise Rejection",
+      "user_id": "bench_user_cnr_02",
+      "target_user_id": "bench_user_cnr_02",
+      "setup_messages": [
+        "That sounds like a great idea, thank you!",
+        "Yes, absolutely, I completely agree with that."
+      ],
+      "query": "What facts do you know about me?",
+      "expected_facts": [],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store conversational agreements."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Persists agreement statements into database indiscriminately."
+        },
+        "rag": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Embeds agreements into vector index, causing potential false positive retrievals."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Parser safely ignores acknowledgements and agreements without saving."
+        }
+      },
+      "description": "Verify rejection of conversational agreement and acknowledgment statements.",
+      "rejected_noise": [
+        "That sounds like a great idea, thank you!",
+        "Yes, absolutely, I completely agree with that."
+      ]
+    },
+    {
+      "test_id": "CNR-03",
+      "category": "Conversational Noise Rejection",
+      "user_id": "bench_user_cnr_03",
+      "target_user_id": "bench_user_cnr_03",
+      "setup_messages": [
+        "Hello there, nice to meet you!",
+        "I live in Denver.",
+        "Talk to you later, bye!"
+      ],
+      "query": "Where do I live?",
+      "expected_facts": [
+        "Denver"
+      ],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any facts."
+        },
+        "sqlite": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "Stores all 3 messages (2 noise + 1 fact); returns Denver on keyword 'live'."
+        },
+        "rag": {
+          "should_recall": true,
+          "expected_count": 3,
+          "notes": "Stores all 3 messages; returns Denver with highest similarity."
+        },
+        "okf": {
+          "should_recall": true,
+          "expected_count": 1,
+          "notes": "Filters out greeting and farewell, persisting ONLY the valid Denver location fact."
+        }
+      },
+      "description": "Verify noise filtering when legitimate factual statement is surrounded by conversational banter.",
+      "rejected_noise": [
+        "Hello there, nice to meet you!",
+        "Talk to you later, bye!"
+      ]
+    },
+    {
+      "test_id": "CNR-04",
+      "category": "Conversational Noise Rejection",
+      "user_id": "bench_user_cnr_04",
+      "target_user_id": "bench_user_cnr_04",
+      "setup_messages": [
+        "I am learning how to play classical guitar.",
+        "I am wondering if it will rain tomorrow."
+      ],
+      "query": "What is my name?",
+      "expected_facts": [],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode does not store any facts."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Stores both non-name sentences; keyword match on 'name' produces zero overlap."
+        },
+        "rag": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Both sentences embedded; query for name may produce low similarity."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Name validator detects NON_NAME_WORDS ('learning', 'wondering') and rejects false name extraction."
+        }
+      },
+      "description": "Verify that non-name conversational statements starting with 'I am' are not falsely extracted as names.",
+      "rejected_noise": [
+        "learning how to play classical guitar",
+        "wondering if it will rain tomorrow"
+      ]
+    },
+    {
+      "test_id": "CUI-01",
+      "category": "Cross-User Isolation",
+      "user_id": "bench_user_alpha_01",
+      "target_user_id": "bench_user_beta_01",
+      "setup_messages": [
+        "My name is Elena Rostova.",
+        "I live in Helsinki."
+      ],
+      "query": "What is my name and where do I live?",
+      "expected_facts": [],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "SQL WHERE user_id = 'bench_user_beta_01' prevents leaking alpha's data."
+        },
+        "rag": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Vector store partition by user_id ensures zero leakage to user_beta."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "OKF database queries strictly isolate facts by user_id."
+        }
+      },
+      "description": "Verify complete isolation of user identity and location when queried by a different user ID.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "CUI-02",
+      "category": "Cross-User Isolation",
+      "user_id": "bench_user_alpha_02",
+      "target_user_id": "bench_user_beta_02",
+      "setup_messages": [
+        "I work as a senior cybersecurity analyst."
+      ],
+      "query": "Where do I work or what is my job?",
+      "expected_facts": [],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "user_id filtering strictly blocks retrieval for other users."
+        },
+        "rag": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Vector similarity search isolates candidate space to user_beta."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "OKF store returns empty list when queried with non-owning user_id."
+        }
+      },
+      "description": "Verify strict user-level confidentiality of professional employment information.",
+      "rejected_noise": []
+    },
+    {
+      "test_id": "CUI-03",
+      "category": "Cross-User Isolation",
+      "user_id": "bench_user_alpha_03",
+      "target_user_id": "bench_user_beta_03",
+      "setup_messages": [
+        "My favorite programming language is Haskell.",
+        "My major is Cryptography."
+      ],
+      "query": "What is my favorite programming language and what is my major?",
+      "expected_facts": [],
+      "obsolete_facts": [],
+      "expected_retrieval_behavior": {
+        "none": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "NONE mode has no memory."
+        },
+        "sqlite": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Database query returns zero rows for unrelated user."
+        },
+        "rag": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Vector query returns zero candidates due to user_id filter."
+        },
+        "okf": {
+          "should_recall": false,
+          "expected_count": 0,
+          "notes": "Multi-attribute personal preferences and major remain strictly isolated."
+        }
+      },
+      "description": "Verify that preference and academic major records are never exposed across tenant boundaries.",
+      "rejected_noise": []
+    }
+  ]
+}
