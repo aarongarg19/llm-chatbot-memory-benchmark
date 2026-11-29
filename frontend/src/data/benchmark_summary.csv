@@ -1,0 +1,15 @@
+# MODE PERFORMANCE SUMMARY
+Mode,Total Cases,Passed Cases,Pass Rate (%),Fact Recall (%),Fact Precision (%),F1 Score (%),Isolation (%),Update Accuracy (%),Noise Storage Rejection (%),Noise Retrieval Rejection (%),Avg Store Latency (ms),Avg Retrieve Latency (ms),Avg Total Latency (ms)
+NONE,25,3,12.00,0.00,0.00,0.00,100.00,0.00,0.00,100.00,0.01,0.00,0.01
+SQLITE,25,12,48.00,73.91,70.83,72.34,100.00,0.00,0.00,75.00,20.81,2.13,22.94
+RAG,25,16,64.00,95.65,70.97,81.48,100.00,0.00,0.00,25.00,445.50,207.69,653.18
+OKF,25,19,76.00,73.91,85.00,79.07,100.00,100.00,100.00,100.00,42.30,16.15,58.45
+
+# CATEGORY BREAKDOWN (PASS RATE %)
+Category,NONE,SQLITE,RAG,OKF
+Direct Attribute Memorization,0.00,80.00,100.00,80.00
+Semantic Paraphrasing,0.00,40.00,100.00,0.00
+Attribute Updating / Obsolescence,0.00,0.00,0.00,100.00
+Multi-Attribute Coexistence,0.00,75.00,75.00,100.00
+Conversational Noise Rejection,0.00,0.00,0.00,100.00
+Cross-User Isolation,100.00,100.00,100.00,100.00
